@@ -98,18 +98,6 @@ fn main() {
     println!("cargo:rustc-link-search=native={swift_bin_dir}");
     println!("cargo:rustc-link-lib=static=NetworkFrameworkBridge");
     println!("cargo:rustc-link-arg=-Wl,-rpath,/usr/lib/swift");
-
-    if target_os != "macos" {
-        return;
-    }
-    if let Ok(output) = Command::new("xcode-select").arg("-p").output() {
-        if output.status.success() {
-            let xcode_path = String::from_utf8_lossy(&output.stdout).trim().to_string();
-            println!(
-                "cargo:rustc-link-arg=-Wl,-rpath,{xcode_path}/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx",
-            );
-        }
-    }
 }
 
 fn ios_deployment_target() -> String {
