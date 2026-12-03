@@ -157,7 +157,7 @@ impl std::fmt::Debug for ProtocolStack<'_> {
 
 impl ProtocolStack<'_> {
     #[must_use]
-    pub(crate) unsafe fn from_raw(handle: *mut c_void) -> Self {
+    pub(crate) const unsafe fn from_raw(handle: *mut c_void) -> Self {
         Self {
             handle,
             parameters: PhantomData,
